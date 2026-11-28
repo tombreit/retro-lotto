@@ -106,7 +106,11 @@ npm run data           # Ziehungsdaten inkrementell aktualisieren
 npm run build          # Daten aktualisieren + Produktions-Build nach dist/
 npm run build:offline  # Build nur mit dem committeten Datenstand
 npm run preview        # dist/ lokal ansehen
+npm run screenshots    # drei Screenshot-Collagen (PNG) der Live-App nach /tmp; braucht Chromium
 ```
+
+`npm run screenshots -- --url=http://localhost:4173/ --out=<ordner>` nimmt stattdessen die lokale
+Vorschau auf bzw. schreibt in einen anderen Ordner.
 
 Voraussetzung: Node.js ≥ 24. Einzige Abhängigkeit ist Vite (devDependency).
 
@@ -175,7 +179,7 @@ einmal manuell starten.
 
 ```
 data/                 Ziehungsdaten (vom Bot gepflegt)
-scripts/              Daten-Pipeline: Quellen, Validierung, Merge
+scripts/              Daten-Pipeline: Quellen, Validierung, Merge; Screenshot-Skript
 src/games.js          Spielregeln als Daten (Bereiche, Wahrscheinlichkeiten, Ziehungszeiten)
 src/lib/              Abfrage-Engine, Statistik, Tipp-Zustand, Formatierung,
                       Termine (schedule), Spielscheine (tickets, ticket-db), Benachrichtigungen (notify)
